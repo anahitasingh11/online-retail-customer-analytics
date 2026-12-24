@@ -1,0 +1,62 @@
+stock_code,item_class,reason
+POST,service_charge,Postage
+DOT,service_charge,Dotcom postage
+C2,service_charge,Carriage
+C3,service_charge,Carriage family code (zero price)
+M,manual_adjustment,Manual entry
+D,manual_adjustment,Discount
+ADJUST,manual_adjustment,Manual adjustment
+ADJUST2,manual_adjustment,Manual adjustment
+B,bad_debt,Adjust bad debt
+BANK CHARGES,fee,Bank charges
+AMAZONFEE,fee,Marketplace fee
+CRUK,fee,CRUK commission
+S,sample,Samples
+TEST001,test,Test product
+TEST002,test,Test product
+GIFT,gift_voucher,Gift code without description
+GIFT_0001_10,gift_voucher,Gift voucher
+GIFT_0001_20,gift_voucher,Gift voucher
+GIFT_0001_30,gift_voucher,Gift voucher
+GIFT_0001_40,gift_voucher,Gift voucher
+GIFT_0001_50,gift_voucher,Gift voucher
+GIFT_0001_60,gift_voucher,Gift voucher
+GIFT_0001_70,gift_voucher,Gift voucher
+GIFT_0001_80,gift_voucher,Gift voucher
+GIFT_0001_90,gift_voucher,Gift voucher
+PADS,merchandise,Physical item (cushion pads)
+SP1002,merchandise,Physical item
+DCGSSGIRL,merchandise,DCGS item; description is unclear
+DCGSSBOY,merchandise,DCGS item; description is unclear
+DCGSLGIRL,merchandise,DCGS item (zero price)
+DCGSLBOY,merchandise,DCGS item (zero price)
+DCGS0066N,merchandise,DCGS item
+DCGS0066P,merchandise,DCGS item
+DCGS0003,merchandise,DCGS item
+DCGS0004,merchandise,DCGS item
+DCGS0006,merchandise,DCGS item
+DCGS0016,merchandise,DCGS item
+DCGS0027,merchandise,DCGS item
+DCGS0036,merchandise,DCGS item
+DCGS0037,merchandise,DCGS item
+DCGS0039,merchandise,DCGS item
+DCGS0041,merchandise,DCGS item
+DCGS0044,merchandise,DCGS item
+DCGS0053,merchandise,DCGS item
+DCGS0055,merchandise,DCGS item
+DCGS0056,merchandise,DCGS item
+DCGS0057,merchandise,DCGS item
+DCGS0058,merchandise,DCGS item
+DCGS0059,merchandise,DCGS item
+DCGS0060,merchandise,DCGS item
+DCGS0062,merchandise,DCGS item
+DCGS0067,merchandise,DCGS item
+DCGS0068,merchandise,DCGS item
+DCGS0069,merchandise,DCGS item
+DCGS0070,merchandise,DCGS item
+DCGS0071,merchandise,DCGS item
+DCGS0072,merchandise,DCGS item
+DCGS0073,merchandise,DCGS item
+DCGS0074,merchandise,DCGS item
+DCGS0075,merchandise,DCGS item
+DCGS0076,merchandise,DCGS item

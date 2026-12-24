@@ -1,0 +1,313 @@
+
+=== STRUCTURE ===
+(1067371, 8)
+Invoice                  str
+StockCode                str
+Description              str
+Quantity             float64
+InvoiceDate    datetime64[s]
+Price                float64
+CustomerID           float64
+Country                  str
+dtype: object
+  Invoice StockCode                          Description  Quantity         InvoiceDate  Price  CustomerID         Country
+0  489434     85048  15CM CHRISTMAS GLASS BALL 20 LIGHTS      12.0 2009-12-01 07:45:00   6.95     13085.0  United Kingdom
+1  489434    79323P                   PINK CHERRY LIGHTS      12.0 2009-12-01 07:45:00   6.75     13085.0  United Kingdom
+2  489434    79323W                  WHITE CHERRY LIGHTS      12.0 2009-12-01 07:45:00   6.75     13085.0  United Kingdom
+
+=== DATES ===
+2009-12-01 07:45:00 2011-12-09 12:50:00
+InvoiceDate
+2009     45228
+2010    522714
+2011    499429
+Name: count, dtype: int64
+InvoiceDate
+2009-12    45228
+2010-01    31555
+2010-02    29388
+2010-03    41511
+2010-04    34057
+2010-05    35323
+2010-06    39983
+2010-07    33383
+2010-08    33306
+2010-09    42091
+2010-10    59098
+2010-11    78015
+2010-12    65004
+2011-01    35147
+2011-02    27707
+2011-03    36748
+2011-04    29916
+2011-05    37030
+2011-06    36874
+2011-07    39518
+2011-08    35284
+2011-09    50226
+2011-10    60742
+2011-11    84711
+2011-12    25526
+Freq: M
+
+=== MISSING ===
+Invoice             0
+StockCode           0
+Description      4382
+Quantity            0
+InvoiceDate         0
+Price               0
+CustomerID     243007
+Country             0
+dtype: int64
+Invoice blank strings: 0
+StockCode blank strings: 0
+Description blank strings: 0
+Country blank strings: 0
+
+=== UNIQUE ===
+Invoice        53628
+StockCode       5304
+Description     5655
+Quantity        1057
+InvoiceDate    47635
+Price           2807
+CustomerID      5942
+Country           43
+dtype: int64
+
+=== DUPLICATES ===
+exact duplicate extra rows: 34335 3.22%
+rows in any duplicate group: 67242
+value of extra rows: 431716.87
+rows 1-9 Dec 2010: 45046 exact dup extras there: 22844
+dup extras outside that window: 11491
+
+=== INVOICE PREFIXES ===
+Invoice
+     1047871
+C      19494
+A          6
+Name: count, dtype: int64
+
+=== SIGN CROSS-TAB ===
+qty     -1.0         1.0               
+price    0.0    1.0 -1.0   0.0      1.0
+row_0                                  
+A          0      0    5     0        1
+C          0  19493    0     0        1
+normal  3457      0    0  2745  1041669
+
+=== C invoices with positive qty ===
+       Invoice StockCode Description  Quantity         InvoiceDate   Price  CustomerID         Country
+76799  C496350         M      Manual       1.0 2010-02-01 08:24:00  373.57         NaN  United Kingdom
+
+=== A invoices ===
+        Invoice StockCode      Description  Quantity         InvoiceDate     Price  CustomerID         Country
+179403  A506401         B  Adjust bad debt       1.0 2010-04-29 13:36:00 -53594.36         NaN  United Kingdom
+276274  A516228         B  Adjust bad debt       1.0 2010-07-19 11:24:00 -44031.79         NaN  United Kingdom
+403472  A528059         B  Adjust bad debt       1.0 2010-10-20 12:04:00 -38925.87         NaN  United Kingdom
+825443  A563185         B  Adjust bad debt       1.0 2011-08-12 14:50:00  11062.06         NaN  United Kingdom
+825444  A563186         B  Adjust bad debt       1.0 2011-08-12 14:51:00 -11062.06         NaN  United Kingdom
+825445  A563187         B  Adjust bad debt       1.0 2011-08-12 14:52:00 -11062.06         NaN  United Kingdom
+
+=== NEGATIVE QTY, NOT C ===
+3457 price==0: 3457 no customer: 3457
+Description
+NaN                       2689
+check                      123
+damages                     84
+?                           83
+damaged                     78
+missing                     27
+sold as set on dotcom       20
+Damaged                     17
+smashed                      9
+thrown away                  9
+Unsaleable, destroyed.       9
+dotcom                       8
+damages?                     7
+??                           7
+crushed                      6
+given away                   6
+MIA                          5
+Damages                      5
+counted                      5
+checked                      5
+
+=== ZERO PRICE ===
+6202 no customer: 6131 qty>0: 2745
+
+=== NON-PRODUCT-LIKE STOCKCODES (not 5 digits + optional letters) ===
+              rows       value                                 desc
+StockCode                                                          
+POST          2122  112341.000                              POSTAGE
+DOT           1446  322647.470                       DOTCOM POSTAGE
+M             1421  -82796.320                               Manual
+C2             282   13386.000                             CARRIAGE
+D              177  -13484.540                             Discount
+S              104   -6065.800                              SAMPLES
+BANK CHARGES   102  -35562.629                         Bank Charges
+ADJUST          67    6835.240  Adjustment by john on 26/01/2010 16
+AMAZONFEE       43 -260763.580                           AMAZON FEE
+DCGS0058        31      34.820                     MISO PRETTY  GUM
+gift_0001_20    29     471.060   Dotcomgiftshop Gift Voucher £20.00
+gift_0001_30    29     610.090   Dotcomgiftshop Gift Voucher £30.00
+DCGSSGIRL       25     295.630                               update
+DCGSSBOY        23     251.350                               update
+PADS            19     -36.583           PADS TO MATCH ALL CUSHIONS
+CRUK            16   -7933.430                      CRUK Commission
+gift_0001_10    16     126.210   Dotcomgiftshop Gift Voucher £10.00
+DCGS0076        15     292.090         SUNJAR LED NIGHT NIGHT LIGHT
+TEST001         15     202.500              This is a test product.
+DCGS0003        14      32.590                  BOXED GLASS ASHTRAY
+gift_0001_50     8     253.590   Dotcomgiftshop Gift Voucher £50.00
+gift_0001_40     7     166.090   Dotcomgiftshop Gift Voucher £40.00
+B                6 -147614.080                      Adjust bad debt
+DCGS0069         6      80.310                OOH LA LA DOGS COLLAR
+m                5      15.050                               Manual
+DCGS0004         5      67.940           HAYNES CAMPER SHOULDER BAG
+DCGS0066N        4      17.300              NAVY CUDDLES DOG HOODIE
+gift_0001_80     4       0.000   Dotcomgiftshop Gift Voucher £80.00
+DCGS0072         4      20.680               CAT CAMOUFLAGUE COLLAR
+ADJUST2          3     731.050   Adjustment by Peter on Jun 25 2010
+gift_0001_70     3      59.570   Dotcomgiftshop Gift Voucher £70.00
+DCGS0068         3      17.120                    DOGS NIGHT COLLAR
+DCGS0070         3      25.440                CAMOUFLAGE DOG COLLAR
+SP1002           3      14.750               KID'S CHALKBOARD/EASEL
+DCGS0037         2      12.720                   KEY-RING CORKSCREW
+DCGS0062         2       2.510              ROAD-RAGE CAR FRESHENER
+gift_0001_60     2       0.000                                  NaN
+TEST002          2       1.000              This is a test product.
+gift_0001_90     2       0.000                                  NaN
+DCGS0039         1       0.000                                  NaN
+DCGS0036         1       0.000                                  NaN
+DCGS0044         1       2.570              HANDZ-OFF CAR FRESHENER
+C3               1       0.000                                  NaN
+DCGS0006         1       0.000                                  NaN
+DCGS0016         1       0.000                                  NaN
+DCGS0027         1       0.000                                  NaN
+DCGS0067         1       0.000                                 ebay
+DCGS0066P        1       0.000                                  NaN
+DCGS0059         1       0.000                                  NaN
+DCGS0060         1       0.000                                  NaN
+DCGS0057         1       0.000                                  NaN
+DCGS0053         1       0.000                                  NaN
+DCGS0055         1       0.000                                  NaN
+DCGS0056         1       0.000                                  NaN
+DCGS0041         1       5.060     HAYNES MINI-COOPER PLAYING CARDS
+GIFT             1       0.000                                  NaN
+DCGSLBOY         1       0.000                                  NaN
+DCGSLGIRL        1       0.000                                  NaN
+DCGS0071         1       0.000                                  NaN
+DCGS0073         1       0.000                                 ebay
+DCGS0074         1       0.000                                  NaN
+DCGS0075         1      12.720                 CAMOUFLAGUE DOG LEAD
+
+=== EXTREMES ===
+              count      mean         std       min    0.1%    1%  50%    99%    99.9%      max
+Quantity  1067371.0  9.938898  172.705794 -80995.00 -112.63 -3.00  3.0  100.0  500.000  80995.0
+Price     1067371.0  4.649388  123.553059 -53594.36    0.00  0.21  2.1   18.0  217.016  38970.0
+         Invoice     StockCode                     Description  Quantity         InvoiceDate     Price  CustomerID         Country          v
+1065882   581483         23843     PAPER CRAFT , LITTLE BIRDIE   80995.0 2011-12-09 09:15:00      2.08     16446.0  United Kingdom  168469.60
+1065883  C581484         23843     PAPER CRAFT , LITTLE BIRDIE  -80995.0 2011-12-09 09:27:00      2.08     16446.0  United Kingdom -168469.60
+587085   C541433         23166  MEDIUM CERAMIC TOP STORAGE JAR  -74215.0 2011-01-18 10:17:00      1.04     12346.0  United Kingdom  -77183.60
+587080    541431         23166  MEDIUM CERAMIC TOP STORAGE JAR   74215.0 2011-01-18 10:01:00      1.04     12346.0  United Kingdom   77183.60
+179403   A506401             B                 Adjust bad debt       1.0 2010-04-29 13:36:00 -53594.36         NaN  United Kingdom  -53594.36
+276274   A516228             B                 Adjust bad debt       1.0 2010-07-19 11:24:00 -44031.79         NaN  United Kingdom  -44031.79
+748142   C556445             M                          Manual      -1.0 2011-06-10 15:31:00  38970.00     15098.0  United Kingdom  -38970.00
+748132    556444         22502  PICNIC BASKET WICKER 60 PIECES      60.0 2011-06-10 15:28:00    649.50     15098.0  United Kingdom   38970.00
+403472   A528059             B                 Adjust bad debt       1.0 2010-10-20 12:04:00 -38925.87         NaN  United Kingdom  -38925.87
+241827    512771             M                          Manual       1.0 2010-06-17 16:53:00  25111.09         NaN  United Kingdom   25111.09
+241824   C512770             M                          Manual      -1.0 2010-06-17 16:52:00  25111.09     17399.0  United Kingdom  -25111.09
+320581   C520667  BANK CHARGES                    Bank Charges      -1.0 2010-08-27 13:42:00  18910.69         NaN  United Kingdom  -18910.69
+
+=== MISSING CUSTOMER ID ===
+rows 243007 22.77%
+share of positive-sale rows: 22.67% share of positive-sale value: 15.35%
+mo
+2009-12    0.168
+2010-01    0.146
+2010-02    0.085
+2010-03    0.161
+2010-04    0.128
+2010-05    0.091
+2010-06    0.150
+2010-07    0.091
+2010-08    0.133
+2010-09    0.100
+2010-10    0.111
+2010-11    0.203
+2010-12    0.299
+2011-01    0.176
+2011-02    0.146
+2011-03    0.170
+2011-04    0.128
+2011-05    0.119
+2011-06    0.132
+2011-07    0.166
+2011-08    0.137
+2011-09    0.100
+2011-10    0.100
+2011-11    0.230
+2011-12    0.189
+invoices mixing missing and present ID: 0
+
+=== CONSISTENCY ===
+customers with >1 country: 13
+invoices with >1 customer: 0
+stockcodes with >1 description: 1214
+case-variant stockcodes: 173
+
+=== COUNTRY ===
+Country
+United Kingdom          981330
+EIRE                     17866
+Germany                  17624
+France                   14330
+Netherlands               5140
+Spain                     3811
+Switzerland               3189
+Belgium                   3123
+Portugal                  2620
+Australia                 1913
+Channel Islands           1664
+Italy                     1534
+Norway                    1455
+Sweden                    1364
+Cyprus                    1176
+Finland                   1049
+Austria                    938
+Denmark                    817
+Unspecified                756
+Greece                     663
+Japan                      582
+USA                        535
+Poland                     535
+United Arab Emirates       500
+Israel                     371
+Hong Kong                  364
+Singapore                  346
+Malta                      299
+Iceland                    253
+Canada                     228
+Lithuania                  189
+RSA                        169
+Bahrain                    126
+Brazil                      94
+Thailand                    76
+Korea                       63
+European Community          61
+Lebanon                     58
+West Indies                 54
+Bermuda                     34
+Nigeria                     32
+Czech Republic              30
+Saudi Arabia                10
+
+=== HEADLINE VALUES (raw, before any cleaning) ===
+positive sales 20961532.51 C-invoice value -1526667.86 A-invoice value -147614.08
+UK share of positive sales 85.20%
+
+=== CANCELLATION MATCHING (after exact dedup) ===
+identified cancel lines 18390 with an earlier purchase of same item by same customer: 88.8%
