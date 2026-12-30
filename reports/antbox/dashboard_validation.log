@@ -5,3 +5,11 @@ Existing public app inspected 30 Dec 2026, without login:
 - Streamlit AppTest: no exceptions; all 4 sliders, min/max scenario, zero budget, zero margin, zero save, reset; 2 generated Vega-Lite charts; 4,299 in customer selector; default KPI C and readable full caption; no-campaign at zero budget.
 - Checked customer records at first, near-last and last selector indices; values rendered, zero-spend example skipped. The app uses only precomputed CSV files and no downloaded workbook.
 - Actual local browser screenshot/viewport check NOT COMPLETED: Chromium wrapper is present but its executable is absent in this environment; official Playwright browser download was denied. No claim of pixel-level overflow verification or final live deployment. Inspect the upgrade in a logged-out browser after authorized release.
+
+Post-approval LIVE deployment validation (30 Dec 2026):
+- Audited commit 022590664999e230ffd5e9e09858e929f1e30433 reached the cloud. Initial live ImportError at new src.policy recommend import was consistent with stale module caching during hot reload.
+- Fixed in c07b4025a293ecbd00ed17feff55cfeaf4712286 by loading fresh shared policy source; 39 tests passed including explicit stale-module regression (deployment_fix_tests.log). No model/policy calculations changed.
+- Public page opened without login and rendered the updated dashboard. Eligible customers 4,299. Policy C: 429 targets, $6,435.00 offer spend, $9,830.48 expected profit, $11,196.41 simulated profit, 173.99% test ROI.
+- Zero-budget live test: zero selected, all three profits $0, winner None, no-campaign recommendation. Reset to defaults restored budget 10%, exact table and Policy C recommendation.
+- Customer selector showed 4,299 options. Switching 12347 to 12348 updated churn 17.5% to 36.7%, spend $928.25 to $0, EV -$2.78 to -$15, recency 38.6 to 157.6, and frequency 6 to 4. Reliability chart and methods section rendered.
+- Inspected desktop layout at 1363 x 936; no visible truncation in policy table or winner label. Verified screenshots saved in screenshots/live_dashboard.jpg and screenshots/live_customer_lookup.jpg. Narrow/mobile viewport not tested.

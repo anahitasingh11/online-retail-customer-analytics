@@ -1,6 +1,6 @@
 # AntBox audit and final validation — 30 December 2026
 
-**Outcome:** the mandatory submission was already working; the locally staged upgrade preserves the verified model and financial results. Three extra-credit items are implemented and reproducible. **Nothing was pushed or redeployed during this audit.** The public repository and app are the previously verified release until the owner authorizes publication.
+**Outcome:** the mandatory submission was already working; the audited upgrade preserves the verified model and financial results. Three extra-credit items are implemented and reproducible. After explicit owner approval, the upgrade was committed to the public repository and the live Streamlit app verified without login on 30 December 2026. An initial cloud ImportError was corrected with a targeted hot-reload fix, with model and policy arithmetic unchanged.
 
 ## 1. Inspection scope and findings
 
@@ -37,12 +37,12 @@ No raw workbook was included in the public repo or staged package. No model feat
 | Final model metrics | Pass | AP 0.718441, ROC 0.765924, Brier 0.195455 vs baseline 0.643556, 0.700269, 0.241372. Every fold byte-identical to public results. |
 | Budget engine | Pass | All default selections/profits unchanged; each targets 429 by default; C EV $9,830.48 vs simulated $11,196.41; no rank depends on label. |
 | Stretch | Pass | 5,000 bootstrap draws, 441 scenarios per policy, PSI/KS comparisons and final audit of 6 overlapping groups. Reproduced outputs byte-for-byte. |
-| Tests | Pass | 38 passed in isolated Python 3.12 environment, 1 upstream pytest deprecation warning (anyio), no failures or skips. |
+| Tests | Pass | 38 passed in the initial isolated audit, then 39 passed after the live hot-reload regression was added; 1 upstream pytest deprecation warning (anyio), no failures or skips. |
 | Dashboard (upgrade local) | Pass, functional | Root HTTP 200, health 200 ok; AppTest no errors, 4 controls and reset, 2 chart specs, all 4,299 customer IDs, zero/full/edge budget and rates, lookup. |
-| Dashboard (upgrade pixel/live) | Pending | Local Chromium executable unavailable and official browser download denied; no updated screenshot or viewport verification. Existing live release inspected and public. Upgrade must be published with consent then rechecked. |
+| Dashboard (upgrade pixel/live) | Pass, desktop | Public upgraded app opened without login after import fix. Verified default C, exact policy table, budget 0/no-campaign, reset, change of ID 12347 to 12348, and reliability chart. Desktop screenshot inspected; narrow/mobile viewport not independently tested. |
 | Reproducibility | Pass | Two independent workbook-based builds, one fresh isolated lock-file environment with pip check clean; all 26 generated report files and app CSV byte-identical. |
 
-Executed: complete workbook cleaning and reconciliation, all feature snapshots and backtests, policy and stretch outputs, 38 tests, server health/root, AppTest UI. Previously published live app inspected in cloud browser; upgraded app not deployed, pixel layout not independently verified. Full legacy notebooks/SQL analyses not part of active rerun. See [rebuild.log](rebuild.log), [rebuild_comparison.log](rebuild_comparison.log), [clean_environment_tests.log](clean_environment_tests.log), [dashboard_validation.log](dashboard_validation.log), [deployment checklist](deployment_checklist.md).
+Executed: complete workbook cleaning and reconciliation, all feature snapshots and backtests, policy and stretch outputs, 38 initial tests plus one deployment regression (39 passed), server health/root, AppTest UI. Upgraded public app successfully verified in cloud browser; desktop rendering inspected, narrow/mobile viewport unverified. Full legacy notebooks/SQL analyses not part of active rerun. See [rebuild.log](rebuild.log), [rebuild_comparison.log](rebuild_comparison.log), [clean_environment_tests.log](clean_environment_tests.log), [dashboard_validation.log](dashboard_validation.log), [deployment checklist](deployment_checklist.md).
 
 ### Comparison to the published baseline
 
@@ -65,7 +65,7 @@ See README and methodology for exact raw accounting, complete fold metrics and d
 | Stretch: slice audit | 10 | 8 |
 | **Total** | **100** | **88** |
 
-Estimate **88/100** for the tested local upgrade, not a recruiter grade. Part B's wording is ambiguous; a literal future-cancellation exclusion would introduce hindsight into features. Stretch intervals are conditional and seasonality has limited temporal coverage; actual campaign effects are unknown. Live UI review of the upgrade and public publication still need approval. Additional complexity (calibration, spend model, SHAP) was deliberately omitted because the brief caps stretch at three items, and no independent extra validation fold was available for defensible calibration. Priority is submission before 12 PM IST, 31 Dec; if upgrade deployment is delayed, use the already functional published links rather than miss the deadline.
+Estimate **88/100** for the tested and published upgrade, not a recruiter grade. Part B's wording is ambiguous; a literal future-cancellation exclusion would introduce hindsight into features. Stretch intervals are conditional and seasonality has limited temporal coverage; actual campaign effects are unknown. The published upgrade passed desktop live UI review. Additional complexity (calibration, spend model, SHAP) was deliberately omitted because the brief caps stretch at three items, and no independent extra validation fold was available for defensible calibration. Priority is submission before 12 PM IST, 31 Dec; submit the verified public repository and live Streamlit links.
 
 ## 5. Interview readiness: likely senior recruiter questions
 
@@ -90,4 +90,12 @@ Estimate **88/100** for the tested local upgrade, not a recruiter grade. Part B'
 
 ## 6. Files changed
 
-See [change_manifest.csv](change_manifest.csv) for the complete file-by-file diff against the verified public commit, including added reports, app data, tests, logs and documentation. All other public files preserved exactly. Repository About/topics changes and new screenshots are pending authorized release. No remote write operation was attempted.
+See [change_manifest.csv](change_manifest.csv) for the complete file-by-file diff against the verified public commit, including added reports, app data, tests, logs and documentation. All other public files preserved exactly. The 31-file audited upgrade was published after explicit approval, then a targeted app hot-reload patch and test were committed. The release documentation, additional test log, and desktop screenshots record the successful live verification. Repository About/topics metadata were not changed.
+
+## 7. Post-approval release validation
+
+- Audited upgrade commit: `022590664999e230ffd5e9e09858e929f1e30433` (129 files, 98 original blobs unchanged, 20 modified, 11 added).
+- Cloud hot-reload fix commit: `c07b4025a293ecbd00ed17feff55cfeaf4712286`. An ImportError on the new `recommend` import was consistent with an earlier policy module remaining loaded. The UI now reads the shared repository policy source into a fresh namespace, without changing or duplicating the calculations.
+- [Deployment regression tests](deployment_fix_tests.log): 39 passed, one upstream warning.
+- [Default live screenshot](screenshots/live_dashboard.jpg) and [customer lookup screenshot](screenshots/live_customer_lookup.jpg) (1363 × 936, public app).
+- [Live app](https://retail-churn-analytics-anahita.streamlit.app/): 4,299 eligible; Policy C 429 selected, $6,435 offer spend, $9,830.48 expected and $11,196.41 simulated profit; reset restores defaults. Customer ID change updated churn, spend, expected value, recency, and order count. No login required. Narrow/mobile viewport was not independently exercised.

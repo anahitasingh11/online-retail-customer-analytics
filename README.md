@@ -4,7 +4,7 @@
 
 [Open the live Streamlit dashboard](https://retail-churn-analytics-anahita.streamlit.app/) · [Methodology](reports/antbox/methodology.md) · [Validation report](reports/antbox/final_validation.md) · [Stretch analysis](reports/antbox/stretch_analysis.md)
 
-**Release note:** Parts A–D were published and the public app was verified without login on 30 Dec 2026. This audited local upgrade is staged for approval; the live link currently serves the previously published version. No upgrade has been deployed yet.
+**Release status (30 Dec 2026):** The audited upgrade is published on `main` and the upgraded public Streamlit app has been verified without login. All 39 tests pass, including a regression test for stale policy imports during cloud hot reload. The model, historical metrics, budget and policy arithmetic are unchanged.
 
 ## Executive findings
 
@@ -115,7 +115,11 @@ python -m pytest -q
 streamlit run app/streamlit_app.py
 ```
 
-The application needs only committed `app/data/test_customers.csv` and `reports/antbox/reliability_bins.csv` plus pinned runtime dependencies; no workbook, SQL server or model training at startup. It supports all four assumptions, reset, policy comparison, dynamic recommendation, every final-test customer, reliability chart and methods. The white/teal design is preserved. Updated-dashboard screenshots are pending browser verification after approved deployment; the validation report distinguishes automated UI and actual browser checks.
+The application needs only committed `app/data/test_customers.csv` and `reports/antbox/reliability_bins.csv` plus pinned runtime dependencies; no workbook, SQL server or model training at startup. It supports all four assumptions, reset, policy comparison, dynamic recommendation, every final-test customer, reliability chart and methods. The white/teal design is preserved. The upgraded live dashboard was visually inspected at a desktop viewport (1363 × 936), including the default policy comparison, recommendation, reliability plot and customer lookup. The budget-zero and reset controls were exercised live. Narrow-viewport rendering has not been separately verified.
+
+![Live policy comparison and campaign controls](reports/antbox/screenshots/live_dashboard.jpg)
+
+[Live customer lookup screenshot](reports/antbox/screenshots/live_customer_lookup.jpg) · [Deployment validation](reports/antbox/dashboard_validation.log)
 
 - `src/`: assignment pipeline (`run_all`, `quality_report`, `features`, `backtest`, `policy`, `stretch`) and preserved legacy modules.
 - `app/`: Streamlit and precomputed serving data; `app/requirements.txt` pinned runtime.

@@ -15,6 +15,8 @@
 - [x] Two upgraded rebuilds, including fresh isolated locked dependencies; all 26 reports + app CSV identical.
 - [x] Full 38-test suite passed in clean environment.
 - [x] Local Streamlit startup/health and AppTest controls, customer data and reliability chart.
-- [ ] Public upgrade publication awaiting explicit approval; no remote changes made.
-- [ ] After publication, inspect upgraded public app incl. screenshots, narrow viewport, text/table and controls.
+- [x] Explicit approval received; audited upgrade published to main at `022590664999e230ffd5e9e09858e929f1e30433` (all 31 approved changes, no deletions).
+- [x] Resolved initial live ImportError consistent with a stale policy module after cloud hot reload; fix uses fresh shared source namespace, no duplicated calculation; commit `c07b4025a293ecbd00ed17feff55cfeaf4712286`. Full isolated suite: 39 passed, one upstream deprecation warning.
+- [x] Upgraded public app verified without login: default results, all three policies, budget zero, reset, changed customer and resulting values, probability chart, desktop view. Actual screenshots under `screenshots/`.
+- [ ] Narrow/mobile viewport separately unverified.
 - [ ] Repository About/topics optional: set description "Leak-free retail churn prediction and budget-constrained targeting | AntBox data scientist take-home"; topics `data-science`, `customer-churn`, `retention`, `machine-learning`, `streamlit`, `scikit-learn`, `backtesting`, `customer-analytics`. No repo metadata modifications made.

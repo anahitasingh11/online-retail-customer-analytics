@@ -1,12 +1,13 @@
 file,status,purpose
 README.md,MODIFIED,"Reorganized business-first entry point, methods, outputs, technology and release status"
 app/data/test_customers.csv,MODIFIED,Added historical orders_365; original data unchanged
-app/streamlit_app.py,MODIFIED,"Dynamic recommendation, KPI, reset, customer fields, reliability, cache"
+app/streamlit_app.py,MODIFIED,"Dynamic recommendation, KPI, reset, customer fields, reliability, cache; fresh shared policy source for cloud hot reload"
 reports/antbox/change_manifest.csv,ADDED,Complete changed-file list
 reports/antbox/clean_environment_tests.log,MODIFIED,Actual clean environment test result
 reports/antbox/clean_environment_version.txt,MODIFIED,Python environment and dependency check
 reports/antbox/dashboard_validation.log,ADDED,Actual functional checks and pixel/browser blocker
 reports/antbox/deployment_checklist.md,MODIFIED,Upgrade validation and release authorization checklist
+reports/antbox/deployment_fix_tests.log,ADDED,Actual final 39-test run after deployment fix
 reports/antbox/drift_statistics.csv,ADDED,PSI/KS across windows and Q4-vs-non-Q4
 reports/antbox/final_validation.md,ADDED,"Audit findings, evidence, score estimate and interview prep"
 reports/antbox/methodology.md,MODIFIED,"Audit addendum on data traps, reliability and decision logic"
@@ -19,6 +20,8 @@ reports/antbox/quality_summary.json,MODIFIED,Add diagnostics without changing fo
 reports/antbox/rebuild.log,MODIFIED,Actual clean-environment full rebuild
 reports/antbox/rebuild_comparison.log,MODIFIED,SHA256 comparison of 26 reports + app CSV
 reports/antbox/recommendation.txt,MODIFIED,"Expected and simulated results, no retrospective recommendation"
+reports/antbox/screenshots/live_customer_lookup.jpg,ADDED,Public deployed customer lookup desktop screenshot
+reports/antbox/screenshots/live_dashboard.jpg,ADDED,Public deployed policy comparison desktop screenshot
 reports/antbox/stretch_analysis.md,ADDED,"Statistical interpretation, limits and exact results"
 reports/antbox/test_results.log,MODIFIED,Actual 38-test result
 reports/antbox/test_segments.csv,MODIFIED,Added positive/negative outcomes and mean predicted probabilities
@@ -29,4 +32,4 @@ src/quality_report.py,MODIFIED,"Explicit overlapping diagnostics, anonymous valu
 src/run_all.py,MODIFIED,Integrate reproducible stretch reports
 src/stretch.py,ADDED,"Conditional bootstrap, sensitivity and distribution-shift computations"
 tests/test_antbox.py,MODIFIED,"Boundary, isolation, tie, invalid input and stretch tests"
-tests/test_antbox_app.py,MODIFIED,"UI control extremes, reset, no-budget, chart and ID tests"
+tests/test_antbox_app.py,MODIFIED,"UI control extremes, reset, no-budget, chart and ID tests; stale-module regression"
