@@ -2,7 +2,9 @@
 
 A reproducible retail retention decision pipeline: clean the UCI Online Retail II transactions; score customer churn without future data; and compare three targeting policies under a fixed budget.
 
-**Submission status:** Parts A–D implemented, locally tested and published here. Streamlit application built and interaction-tested. Public deployment URL: pending deployment. Do not submit this placeholder as a live link.
+**[Open the live Streamlit dashboard](https://retail-churn-analytics-anahita.streamlit.app/)**
+
+**Submission status:** Parts A–D implemented, locally tested and published here. Streamlit dashboard deployed publicly and independently verified without login on 30 Dec 2026. Budget recalculation and customer lookup were tested on the live app.
 
 ## Quick start
 
@@ -43,7 +45,7 @@ See [methodology and results](reports/antbox/methodology.md) for definitions, cu
 1. Push the repository to GitHub and ensure it is **public**.
 2. Sign into https://share.streamlit.io/ with GitHub, create a new app, select the repository and branch, and set main file path to `app/streamlit_app.py`.
 3. Select Python 3.12 if prompted; the app-local requirements pin runtime packages. The app reads only a small committed CSV.
-4. Deploy and verify the public URL works in a logged-out/incognito browser. Ensure the app is public. Replace the submission status above with the actual deployment URL.
+4. Deploy and verify the public URL works in a logged-out/incognito browser. Ensure the app is public. The current deployment is linked above.
 5. Submit the GitHub URL and the verified live app URL in AntBox's form with your KIIT email.
 
 ## Repository structure
