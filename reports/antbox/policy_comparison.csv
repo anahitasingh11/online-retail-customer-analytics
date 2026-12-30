@@ -1,0 +1,4 @@
+policy,targets,budget_slots,offer_spend_usd,expected_profit_usd,test_profit_usd,roi_pct,observed_churners
+A · Recency,429,429,6435.0,-6435.0,-6435.0,-100.0,310
+B · Churn-only,429,429,6435.0,-6401.89490532831,-6406.36377525,-99.55499262237763,339
+C · Expected value,429,429,6435.0,9830.481017646285,11196.4113,173.99240559440557,173

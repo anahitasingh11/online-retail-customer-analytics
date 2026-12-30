@@ -1,0 +1,6 @@
+cutoff,delete_future_equal,inject_future_credit_equal,rows
+2010-09-10,True,True,3345
+2010-12-10,True,True,4212
+2011-03-10,True,True,4263
+2011-06-10,True,True,4315
+2011-09-10,True,True,4299

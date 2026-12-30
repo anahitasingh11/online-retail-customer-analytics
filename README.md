@@ -1,207 +1,61 @@
-# Retail Revenue & Customer Retention Intelligence System
+# Find the customers worth saving | AntBox take-home
 
-**An analytics case study on two years and more than a million lines of online retail transactions: where revenue comes from, which customers carry it, and when they come back.**
+A reproducible retail retention decision pipeline: clean the UCI Online Retail II transactions; score customer churn without future data; and compare three targeting policies under a fixed budget.
 
-Python · PostgreSQL · SQL · pandas · Jupyter · Matplotlib
+**Submission status:** Parts A–D implemented, locally tested and published here. Streamlit application built and interaction-tested. Public deployment URL: pending deployment. Do not submit this placeholder as a live link.
 
-> **Project status: ongoing.** Data preparation, revenue analysis, customer segmentation, cohort retention and SQL validation are complete. Leakage, product, geographic and dashboard work is planned.
+## Quick start
 
-[Findings](#key-findings) · [Insights](#business-insights) · [Methodology](#methodology) · [Validation](#validation) · [Run it](#reproducing-the-analysis) · [Limitations](#limitations)
-
-## The business problem
-
-A retailer can post a stable sales total while the customers it knows are spending less. Without knowing who buys, who has gone quiet and how quickly new buyers return, retention budgets are spread thinly and warning signs are missed.
-
-This project asks how transaction history can be used to understand revenue, find valuable and inactive customers, and improve retention. Investigating revenue leakage is the next planned step.
-
-## Key findings
-
-| Question | Finding |
-|---|---:|
-| Net merchandise sales, year over year | **+1.8%** |
-| Identified-customer sales, year over year | **−2.2%** |
-| Champions: share of buyers → share of net spend | **21.6% → 69.0%** |
-| Net spend from the top 10% of customers | **63.2%** |
-| Buyers with two or more orders | **72.4%** |
-| Second purchase day within 90 days / one year | **42.1% / 70.4%** |
-
-<sub>Money is GBP, merchandise only. Year over year compares Dec 2010–Nov 2011 with Dec 2009–Nov 2010. Customer metrics cover identified customers only. The 90-day and one-year figures are Kaplan-Meier estimates for customers first seen from January 2010.</sub>
-
-## Business insights
-
-*Actions are proposals to test; no financial benefit has been estimated.*
-
-### 1. All net growth came from sales with no customer ID
-
-Sales without an ID rose 32.0% while identified sales fell 2.2%. About 56% of the no-ID growth (gross) was in orders carrying a dotcom postage charge. The data cannot say whether buying moved to a channel that records no ID or recording practice changed.
-
-**Proposed action to test:** capture a customer identifier on dotcom and other unidentified orders.
-
-![Net sales with and without a customer ID, by year](reports/figures/identified_vs_not.png)
-
-### 2. About a fifth of buyers account for over two thirds of spend
-
-Champions are 21.6% of identified buyers and 69.0% of identified net spend. The top 1% alone (58 customers) account for 31.0%.
-
-**Proposed action to test:** give the largest accounts named owners and monitor gaps between their orders.
-
-![Share of buyers and net spend by RFM segment](reports/figures/rfm_segment_share.png)
-
-### 3. 442 regular customers have broken their usual rhythm
-
-These customers had at least four purchase days and have been silent for more than three times their own median gap. Their past net spend is £1.52m. The three-times threshold is a chosen screening rule. This is not confirmed churn, nor an estimate of recoverable revenue.
-
-**Proposed action to test:** contact the highest-value accounts first, and measure the response against a held-back group.
-
-### 4. Many customers return, often slowly
-
-An estimated 42.1% of customers first seen from January 2010 bought again on a later day within 90 days, and 70.4% within a year. Some early ones are likely existing customers.
-
-**Proposed action to test:** test follow-ups for first-time buyers at about 30 and 75 days against a held-back group.
-
-![Cumulative share of customers making a second purchase](reports/figures/second_purchase_km.png)
-
-### 5. Sales peaked in autumn in both years
-
-September–November produced 36.1% and 37.5% of net sales in the two years.
-
-**Proposed action to test:** plan capacity and supplier needs before September, checking against operational data.
-
-![Monthly net merchandise sales for both years](reports/figures/monthly_net_y1_y2.png)
-
-Revenue analysis: [Full report](reports/revenue_findings.md)
-
-## Customer segmentation (RFM)
-
-5,852 identified buyers were scored on recency, frequency and net monetary value at 10 December 2011, using [rules fixed before results](reports/rfm_segment_rules.md).
-
-| Segment | Customers | % of buyers | % of net spend |
-|---|---:|---:|---:|
-| Champions | 1,261 | 21.6 | 69.0 |
-| Loyal Customers | 1,319 | 22.5 | 15.5 |
-| Potential Loyalists | 447 | 7.6 | 2.0 |
-| New Customers | 237 | 4.0 | 0.5 |
-| Needs Attention | 241 | 4.1 | 0.6 |
-| At Risk | 709 | 12.1 | 8.4 |
-| Hibernating | 1,618 | 27.6 | 4.1 |
-| No net spend | 20 | 0.3 | 0.0 |
-
-**Do segments relate to later behaviour?** Segments built only on data before 10 December 2010 were followed for 12 months: 94.8% of Champions, 66.2% of At Risk and 37.1% of Hibernating customers bought again. In this earlier-period test, many At Risk customers returned. [Full report](reports/customer_segmentation_report.md)
-
-## Cohort retention
-
-Customers were grouped by the month of their first purchase in the data. Across cohorts from January 2010, 21.0% bought in the month after their first, and 18.6% in month six. Monthly activity is not cumulative: customers can skip months and return.
-
-![Cohort retention heatmap](reports/figures/cohort_heatmap.png)
-
-The December 2009 cohort probably includes many existing customers and is excluded from pooled figures. [Full report](reports/cohort_retention_report.md)
-
-## Methodology
-
-```mermaid
-flowchart TD
-    A[Raw transactions<br>1,067,371 rows] --> B[Audit and cleaning<br>Python]
-    B --> C[1,044,848 rows analysed]
-    B -->|all 1,067,371 rows,<br>overlap copies flagged| D[PostgreSQL<br>analysis views exclude overlap copies]
-    C --> E[Revenue, RFM and cohorts<br>Python]
-    D --> F[Same measures<br>in SQL]
-    E --> G[Reconciliation]
-    F --> G
-```
-
-- **Cleaning:** 22,523 overlap copies (a second export of 1–9 December 2010) are excluded. 11,812 repeated lines are flagged and kept; removing them changes net sales by −0.28%.
-- **Classification:** sales, cancellations, stock adjustments and non-merchandise lines are treated separately.
-- **Revenue:** trends, order value, seasonality, countries and concentration, with bootstrap intervals and non-parametric tests.
-- **Customers:** RFM segmentation, a 12-month forward test, cohort retention and Kaplan-Meier time to second purchase.
-
-## Validation
-
-Recorded results of comparing Python with PostgreSQL:
-
-| Scope | Result |
-|---|---|
-| Data load and classification rules | [42 of 42 checks pass](reports/reconciliation_report.md) |
-| Revenue analysis | [15 of 15 comparisons pass](reports/phase4_validation.md) |
-| Segmentation and retention | [12 of 12 comparisons pass](reports/phase5_validation.md) |
-
-Bootstrap intervals and statistical tests were run in Python only. These checks confirm that the two implementations agree. They do not verify the source data.
-
-## Technology
-
-| Area | Tools |
-|---|---|
-| Analysis | Python, pandas, NumPy, SciPy |
-| Database | PostgreSQL (tested on 16), SQL, psycopg |
-| Notebooks and charts | Jupyter, Matplotlib |
-| Testing | pytest, SQL–Python reconciliation |
-
-## Project structure
-
-```text
-.
-├── config/        stock code classification
-├── notebooks/     01 audit and cleaning · 02 revenue · 03 RFM · 04 cohorts
-├── reports/       findings, validation records, data documentation
-│   └── figures/   charts
-├── scripts/       data download, database load, reconciliation
-├── sql/           schema, views, analysis and validation queries
-├── src/           cleaning.py · revenue.py · customers.py
-├── tests/         cleaning tests
-└── requirements.txt
-```
-
-## Reproducing the analysis
-
-Requires Python 3.12 or later and git. Run all commands from the project root.
-
-**1. Install dependencies**
+Python 3.12 recommended. Run from the repository root.
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+# macOS/Linux: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements-lock.txt
+python -m pytest -q
+# Download Online Retail II from UCI, extract online_retail_II.xlsx into data/raw/.
+python -m src.run_all --raw data/raw/online_retail_II.xlsx
+streamlit run app/streamlit_app.py
 ```
 
-**2. Download the data and run the tests**
+The app can run directly from the included small precomputed `app/data/test_customers.csv` without downloading the workbook or using PostgreSQL. The full pipeline rebuilds all assignment results. The raw workbook and temporary intermediate data are intentionally excluded from Git.
 
-```bash
-python scripts/get_data.py
-python -m pytest -q tests
-```
+Dataset: Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D — https://archive.ics.uci.edu/dataset/502/online+retail+ii. The supplied UCI-format workbook contains both sheets and 1,067,371 rows; workbook SHA-256 is `bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980`. The official UCI metadata confirms the workbook name, row count, date range, and CC BY 4.0 license. No independent live download/hash comparison was possible here.
 
-**3. Run the notebooks in order** (notebook 01 builds the cleaned data used by the others)
+## Results
 
-```bash
-python scripts/run_notebook.py notebooks/01_Data_Audit_and_Cleaning.ipynb
-python scripts/run_notebook.py notebooks/02_Revenue_and_Sales_Analysis.ipynb
-python scripts/run_notebook.py notebooks/03_RFM_Customer_Segmentation.ipynb
-python scripts/run_notebook.py notebooks/04_Cohort_Retention_Analysis.ipynb
-```
+| Part | Result | Evidence |
+|---|---|---|
+| A | 1,067,371 raw rows → 1,033,062 merchandise rows; £18,981,261.52 clean signed net revenue; 5,875 identified customer rows | [Quality summary](reports/antbox/quality_summary.json), [waterfall](reports/antbox/quality_waterfall.csv), [identity bridge](reports/antbox/quality_identity_bridge.csv), [customer table](reports/antbox/customer_table.csv) |
+| B | Five nonoverlapping 90-day horizons; 4,299 eligible final-test customers; raw and feature prefix-invariance checks at every cutoff | [Windows](reports/antbox/backtest_windows.csv), [raw checks](reports/antbox/raw_prefix_check.log), [feature checks](reports/antbox/leakage_checks.csv) |
+| C | Final logistic AP 0.7184, ROC-AUC 0.7659, Brier 0.1955; baseline 0.6436, 0.7003, 0.2414 | [Metrics](reports/antbox/backtest_metrics.csv), [calibration bins](reports/antbox/reliability_bins.csv), [segments](reports/antbox/test_segments.csv) |
+| D | At 10% cap: simulated profits A −$6,435.00, B −$6,406.36, C +$11,196.41 | [Policy report](reports/antbox/policy_comparison.csv), [recommendation](reports/antbox/recommendation.txt) |
 
-**4. Optional: PostgreSQL load and validation.** Follow the [loading guide](reports/data_loading.md).
+![Final-test reliability plot](reports/antbox/reliability.png)
 
-## Dataset
+## Method and leakage proof
 
-Chen, D. (2012). *Online Retail II*, UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D (CC BY 4.0). It covers a UK-based online gift-ware retailer from 1 December 2009 to 9 December 2011.
+See [methodology and results](reports/antbox/methodology.md) for definitions, currency conversion, cancellation interpretation, all windows, and limitations. The final test is time-ordered; the model uses earlier completed horizons only. No hyperparameter search or fit on the final test. First cutoff supplies training labels only; no honest out-of-time model exists for it.
 
-This analysis uses a mirror copy from the [`onlineretail2`](https://github.com/allanvc/onlineretail2) R package, whose stated terms allow non-commercial use only. **It has not been verified against the official UCI file.** See [data provenance](reports/data_provenance.md). Raw and processed datasets are not committed.
+## Deploy publicly (Streamlit Community Cloud)
 
-## Limitations
+1. Push the repository to GitHub and ensure it is **public**.
+2. Sign into https://share.streamlit.io/ with GitHub, create a new app, select the repository and branch, and set main file path to `app/streamlit_app.py`.
+3. Select Python 3.12 if prompted; the app-local requirements pin runtime packages. The app reads only a small committed CSV.
+4. Deploy and verify the public URL works in a logged-out/incognito browser. Ensure the app is public. Replace the submission status above with the actual deployment URL.
+5. Submit the GitHub URL and the verified live app URL in AntBox's form with your KIIT email.
 
-- No cost, inventory, campaign or return-reason data, so profit and campaign effect cannot be measured.
-- Segmentation and retention cover identified customers only; about 13% of merchandise sale value has no ID.
-- December 2011 is a partial month.
-- There is no churn label. Repeat-purchase analysis is not a churn prediction model.
+## Repository structure
 
-## Progress and future scope
+- `src/quality_report.py`, `src/customer_table.py`: standalone Part A and reconciliation.
+- `src/features.py`, `src/backtest.py`: Part B and C, chronological features/labels, checks, predictions/metrics/reliability.
+- `src/policy.py`: shared Part D arithmetic and policy decisions.
+- `src/run_all.py`: complete rebuild entry point.
+- `app/streamlit_app.py`, `app/data/`: working dashboard using precomputed scores.
+- `tests/test_antbox*.py`: targeted assignment and app tests; existing project tests retained.
+- `reports/antbox/`: generated evidence, tables and results.
+- `notebooks/`, `sql/`, earlier `src/` modules, and existing reports: historical analytical work preserved as references. The assignment does not rely on notebooks, SQL or historical precomputed reports.
+- `requirements-legacy.txt`: prior notebook/database environment retained separately.
 
-| Module | Status |
-|---|---|
-| Data audit and cleaning | Completed |
-| Revenue performance and trends | Completed |
-| RFM customer segmentation | Completed |
-| Cohort retention analysis | Completed |
-| PostgreSQL schema, load and validation | Completed |
-| Cancellation and revenue leakage analysis | Planned (line classification done) |
-| Product intelligence | Planned |
-| Geographic market analysis | Planned |
-| Further statistical analysis and Power BI dashboard | Planned |
-| Verification against the official UCI file | Pending |
+The original repository is the Retail Revenue & Customer Retention Intelligence System. Existing work is preserved; this assignment adds a separately reproducible workflow.

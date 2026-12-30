@@ -1,0 +1,32 @@
+{'workbook_sha256': 'bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980', 'rows_raw': 1067371, 'raw_signed_gbp': 19287250.568, 'rows_ledger': 1033062, 'net_merchandise_gbp': 18981261.516999997, 'gross_merchandise_gbp': 19700954.457000002, 'credits_gbp': -719692.94, 'missing_id_raw': 243007, 'unknown_id_ledger_rows': 227214, 'overlap_rows': 22523, 'repeat_rows_flagged': 11812, 'retained_repeat_rows': 11790, 'retained_repeat_signed_gbp': 53862.450000000004, 'absolute_quantity_70000_rows': 4, 'extreme_signed_gbp': 0.0, 'identified_merchandise_customers': 5875, 'identified_sale_customers_multiple_countries': 12, 'first_event': '2009-12-01 07:45:00', 'last_event': '2011-12-09 12:50:00', 'source_sheet_counts': {'Year 2010-2011': 541910, 'Year 2009-2010': 525461}}
+RAW-PREFIX CLEANING EQUAL 2010-09-10 329066
+RAW-PREFIX CLEANING EQUAL 2010-12-10 518842
+RAW-PREFIX CLEANING EQUAL 2011-03-10 611181
+RAW-PREFIX CLEANING EQUAL 2011-06-10 715767
+RAW-PREFIX CLEANING EQUAL 2011-09-10 826808
+Customer table 5875 unique: True
+backtest cutoff 2010-09-10
+backtest cutoff 2010-12-10
+backtest cutoff 2011-03-10
+backtest cutoff 2011-06-10
+backtest cutoff 2011-09-10
+    cutoff end_exclusive          role  eligible  churn_rate  one_order  one_order_churn  repeat_churn  q4_horizon_fraction  training_rows  wholesale_threshold_gbp  wholesale
+2010-09-10    2010-12-09 initial_train      3345    0.423617       1280         0.614844      0.305085             0.766667              0                      NaN        NaN
+2010-12-10    2011-03-10   rolling_oof      4212    0.689459       1355         0.900369      0.589429             0.244444           3345                4832.4440      264.0
+2011-03-10    2011-06-08   rolling_oof      4263    0.633122       1263         0.825020      0.552333             0.000000           7557                5396.4860      228.0
+2011-06-10    2011-09-08    validation      4315    0.642178       1089         0.855831      0.570056             0.000000          11820                5530.7565      220.0
+2011-09-10    2011-12-09    final_test      4299    0.492440        971         0.721936      0.425481             0.766667          16135                5553.2160      222.0
+    cutoff        role              method    n  pr_auc_ap  roc_auc    brier
+2010-12-10 rolling_oof    recency_baseline 4212   0.805766 0.691360 0.281114
+2010-12-10 rolling_oof logistic_regression 4212   0.871988 0.786841 0.259278
+2011-03-10 rolling_oof    recency_baseline 4263   0.763246 0.705747 0.206912
+2011-03-10 rolling_oof logistic_regression 4263   0.823426 0.775625 0.221041
+2011-06-10  validation    recency_baseline 4315   0.804096 0.741926 0.192357
+2011-06-10  validation logistic_regression 4315   0.842655 0.788746 0.173020
+2011-09-10  final_test    recency_baseline 4299   0.643556 0.700269 0.241372
+2011-09-10  final_test logistic_regression 4299   0.718441 0.765924 0.195455
+            policy  targets  budget_slots  offer_spend_usd  expected_profit_usd  test_profit_usd     roi_pct  observed_churners
+       A · Recency      429           429           6435.0         -6435.000000     -6435.000000 -100.000000                310
+    B · Churn-only      429           429           6435.0         -6401.894905     -6406.363775  -99.554993                339
+C · Expected value      429           429           6435.0          9830.481018     11196.411300  173.992406                173
+Choose policy C · Expected value, which has the highest simulated out-of-time net profit at the default 10% targeting cap. It targets 429 customers and yields $11,196.41 in simulated net profit after $6,435.00 in offers. The biggest risk is that the assumed 25% save rate and last-90-day-spend proxy may not reflect actual incremental retention or future spending; validate with a randomized campaign.

@@ -1,0 +1,25 @@
+{
+  "workbook_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "rows_raw": 1067371,
+  "raw_signed_gbp": 19287250.568,
+  "rows_ledger": 1033062,
+  "net_merchandise_gbp": 18981261.516999997,
+  "gross_merchandise_gbp": 19700954.457000002,
+  "credits_gbp": -719692.94,
+  "missing_id_raw": 243007,
+  "unknown_id_ledger_rows": 227214,
+  "overlap_rows": 22523,
+  "repeat_rows_flagged": 11812,
+  "retained_repeat_rows": 11790,
+  "retained_repeat_signed_gbp": 53862.450000000004,
+  "absolute_quantity_70000_rows": 4,
+  "extreme_signed_gbp": 0.0,
+  "identified_merchandise_customers": 5875,
+  "identified_sale_customers_multiple_countries": 12,
+  "first_event": "2009-12-01 07:45:00",
+  "last_event": "2011-12-09 12:50:00",
+  "source_sheet_counts": {
+    "Year 2010-2011": 541910,
+    "Year 2009-2010": 525461
+  }
+}

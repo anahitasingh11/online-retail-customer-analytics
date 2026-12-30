@@ -160,13 +160,35 @@ def kaplan_meier(cf):
     g["repeated_pct"] = 100 * (1 - g.survival)
     return g
 
+DECEMBER_ONLY = "bought 1-9 Dec 2011 only"
+
+def movement_reconciliation(m):
+    """Every identified customer with a merchandise line, on any date, in exactly one group, so that the year-movement
+    groups tie to the RFM buyers. Y1 and Y2 are unchanged; December 2011 is shown beside them."""
+    window = np.select([m.InvoiceDate < "2010-12-01", m.InvoiceDate < "2011-12-01"], ["y1", "y2"], "dec")
+    k = m.assign(window=window)
+    ids = pd.Index(sorted(k.customer_id.unique()), name="customer_id")
+    net = k.pivot_table(index="customer_id", columns="window", values="line_value", aggfunc="sum", fill_value=0)
+    net = net.reindex(index=ids, columns=["y1", "y2", "dec"], fill_value=0)
+    buy = (k[k.is_merch_sale].groupby(["customer_id", "window"]).size().unstack(fill_value=0)
+           .reindex(index=ids, columns=["y1", "y2", "dec"], fill_value=0) > 0)
+    order = ["bought in both", "bought in Y1 only", "bought in Y2 only", DECEMBER_ONLY, "credits only"]
+    group = np.select([buy.y1 & buy.y2, buy.y1, buy.y2, buy.dec], order[:4], order[4])
+    g = net.assign(group=group, buyer=buy.any(axis=1).astype(int)).groupby("group")
+    t = pd.DataFrame({"customers": g.size(), "buyers": g.buyer.sum(), "y1_net": g.y1.sum(), "y2_net": g.y2.sum(),
+                      "dec_net": g.dec.sum()}).reindex(order, fill_value=0)
+    t["total_net"] = t.y1_net + t.y2_net + t.dec_net
+    return t.rename_axis("group")
+
 def year_movement(m):
     """Identified net sales in Y1 (Dec09-Nov10) and Y2 (Dec10-Nov11) by whether the customer bought in each."""
     k = m[m.InvoiceDate < "2011-12-01"].copy()
     k["y"] = np.where(k.InvoiceDate < "2010-12-01", "y1", "y2")
     net = k.pivot_table(index="customer_id", columns="y", values="line_value", aggfunc="sum", fill_value=0)
     buy = k[k.is_merch_sale].groupby(["customer_id", "y"]).size().unstack(fill_value=0).reindex(net.index, fill_value=0) > 0
-    net["group"] = np.select([buy.y1 & buy.y2, buy.y1, buy.y2], ["bought in both", "bought in Y1 only", "bought in Y2 only"], "credits only")
+    buyer = net.index.isin(m[m.is_merch_sale].customer_id)          # any date, including December 2011
+    net["group"] = np.select([buy.y1 & buy.y2, buy.y1, buy.y2, buyer],
+                             ["bought in both", "bought in Y1 only", "bought in Y2 only", DECEMBER_ONLY], "credits only")
     g = net.groupby("group")
     return pd.DataFrame({"customers": g.size(), "y1_net": g.y1.sum(), "y2_net": g.y2.sum(), "change": g.y2.sum() - g.y1.sum()})
 
