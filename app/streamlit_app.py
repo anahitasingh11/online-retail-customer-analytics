@@ -1,14 +1,23 @@
 """Public, precomputed retention dashboard — no database, no training at runtime."""
 from pathlib import Path
-import sys
+import runpy
 import altair as alt
 import pandas as pd
 import streamlit as st
 
 ROOT=Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0,str(ROOT))
-from src.policy import compare,recommend,USD_PER_GBP,FX_SOURCE,DEFAULT_BUDGET_PCT,DEFAULT_COST,DEFAULT_MARGIN,DEFAULT_SAVE
+# Community Cloud can hot-reload this script without evicting an older
+# src.policy module from sys.modules. Load the repository's current shared
+# policy source in a fresh namespace so the UI and engine stay in sync.
+policy=runpy.run_path(str(ROOT/"src/policy.py"))
+compare=policy["compare"]
+recommend=policy["recommend"]
+USD_PER_GBP=policy["USD_PER_GBP"]
+FX_SOURCE=policy["FX_SOURCE"]
+DEFAULT_BUDGET_PCT=policy["DEFAULT_BUDGET_PCT"]
+DEFAULT_COST=policy["DEFAULT_COST"]
+DEFAULT_MARGIN=policy["DEFAULT_MARGIN"]
+DEFAULT_SAVE=policy["DEFAULT_SAVE"]
 
 st.set_page_config(page_title="Retention decision lab",page_icon="🎯",layout="wide")
 st.title("Find the customers worth saving")

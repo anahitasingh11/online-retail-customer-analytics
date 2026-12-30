@@ -57,3 +57,20 @@ def test_dashboard_extremes_reset_and_recommendation():
     assert [x.value for x in at.slider]==[10,15.,30,25]
     assert "$11,196" in at.metric[2].value
     assert not at.exception
+
+
+def test_dashboard_ignores_stale_policy_after_cloud_hot_reload(monkeypatch):
+    """Simulate an earlier release's cached policy without the recommend helper."""
+    import sys
+    from types import ModuleType
+    stale=ModuleType("src.policy")
+    def wrong_compare(*args, **kwargs):
+        raise AssertionError("Stale policy used")
+    stale.compare=wrong_compare
+    monkeypatch.setitem(sys.modules,"src.policy",stale)
+    path=Path(__file__).resolve().parents[1]/"app/streamlit_app.py"
+    at=AppTest.from_file(str(path),default_timeout=30).run()
+    assert not at.exception
+    assert "$11,196" in at.metric[2].value
+    assert at.dataframe[0].value["Targets"].iloc[2]==429
+    assert "Recommend C" in at.info[0].value
