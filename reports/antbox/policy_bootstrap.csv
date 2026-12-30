@@ -1,0 +1,11 @@
+profit_type,policy,estimate_usd,ci95_low_usd,ci95_high_usd,bootstrap_reps,seed,method
+expected,A,-6435.0,-6435.0,-6435.0,5000,42,paired fixed-target-count stratified
+expected,B,-6401.8949053283095,-6421.6644337306425,-6378.024599107225,5000,42,paired fixed-target-count stratified
+expected,C,9830.481017646283,8960.063001691737,10807.453536794032,5000,42,paired fixed-target-count stratified
+expected,C minus A,16265.481017646282,15395.063001691737,17242.453536794033,5000,42,paired fixed-target-count stratified
+expected,C minus B,16232.375922974592,15361.52471329336,17204.922401678417,5000,42,paired fixed-target-count stratified
+simulated_test,A,-6435.0,-6435.0,-6435.0,5000,42,paired fixed-target-count stratified
+simulated_test,B,-6406.36377525,-6426.716931225,-6380.958573393749,5000,42,paired fixed-target-count stratified
+simulated_test,C,11196.4113,8178.134881499998,14596.6337064,5000,42,paired fixed-target-count stratified
+simulated_test,C minus A,17631.4113,14613.134881499998,21031.633706399996,5000,42,paired fixed-target-count stratified
+simulated_test,C minus B,17602.77507525,14577.502248225,21005.67554414999,5000,42,paired fixed-target-count stratified

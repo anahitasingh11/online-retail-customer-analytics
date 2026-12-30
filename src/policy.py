@@ -12,10 +12,17 @@ DEFAULT_MARGIN=.30
 DEFAULT_SAVE=.25
 
 def compare(frame,budget_pct=DEFAULT_BUDGET_PCT,cost=DEFAULT_COST,margin=DEFAULT_MARGIN,save_rate=DEFAULT_SAVE):
-    if not 0<=budget_pct<=100 or cost<0 or not 0<=margin<=1 or not 0<=save_rate<=1:
+    if not all(map(math.isfinite,[budget_pct,cost,margin,save_rate])) or not 0<=budget_pct<=100 or cost<0 or not 0<=margin<=1 or not 0<=save_rate<=1:
         raise ValueError("Invalid scenario")
     d=frame.copy()
-    assert d.CustomerID.is_unique
+    required=["CustomerID","recency_days","expected_spend_gbp","p_churn","churn"]
+    if not set(required)<=set(d.columns):
+        raise ValueError("Missing policy input columns")
+    if not d.CustomerID.is_unique or d.CustomerID.isna().any():
+        raise ValueError("Customer IDs must be unique and non-missing")
+    numeric=d[["recency_days","expected_spend_gbp","p_churn","churn"]].to_numpy(dtype=float)
+    if not np.isfinite(numeric).all() or not d.p_churn.between(0,1).all() or not d.churn.isin([0,1]).all() or d.recency_days.lt(0).any():
+        raise ValueError("Invalid policy data")
     d["spend_usd"]=d.expected_spend_gbp.clip(lower=0)*USD_PER_GBP
     d["expected_net_usd"]=d.p_churn*save_rate*margin*d.spend_usd-cost
     d["test_net_usd"]=d.churn*save_rate*margin*d.spend_usd-cost
@@ -34,16 +41,30 @@ def compare(frame,budget_pct=DEFAULT_BUDGET_PCT,cost=DEFAULT_COST,margin=DEFAULT
                             observed_churners=int(chosen.churn.sum())))
     return pd.DataFrame(results),d
 
+def recommend(result):
+    """Expected-value decision, with retrospective results reported separately."""
+    highest=result.expected_profit_usd.max()
+    top=result.loc[np.isclose(result.expected_profit_usd,highest,rtol=0,atol=1e-8)]
+    # For equal expected value prefer the positive-only policy, rather than an
+    # arbitrary first row or a retrospective outcome-based tie breaker.
+    winner=top.loc[top.policy.str.startswith("C")].iloc[0] if top.policy.str.startswith("C").any() else top.iloc[0]
+    if winner.expected_profit_usd<=0 or winner.targets==0:
+        return ("Do not run a campaign under these assumptions: no policy offers strictly positive expected net profit. "
+                "No offers means zero spend and zero expected campaign profit. "
+                "The save rate and spend proxy are unvalidated; test them in a randomized campaign.")
+    best=result.loc[result.test_profit_usd.idxmax()]
+    why="it shares the highest expected net profit" if len(top)>1 else "it maximizes expected net profit"
+    return (f"Recommend {winner.policy}: {why}, targeting {winner.targets:,} customers for ${winner.offer_spend_usd:,.2f} in offers. "
+            f"Expected net profit is ${winner.expected_profit_usd:,.2f}; simulated test profit is ${winner.test_profit_usd:,.2f} (highest simulated result: {best.policy}, ${best.test_profit_usd:,.2f}). "
+            "The biggest risk is the unvalidated save rate and historical spend proxy; validate incremental retention in a randomized campaign.")
+
 def write_policy(frame,out):
     from pathlib import Path
     out=Path(out)
     result,details=compare(frame)
     result.to_csv(out/"policy_comparison.csv",index=False)
     details[["CustomerID","spend_usd","expected_net_usd","test_net_usd","target_A","target_B","target_C"]].to_csv(out/"policy_decisions.csv",index=False)
-    winner=result.loc[result.test_profit_usd.idxmax()]
-    recommendation=(f"Choose policy {winner.policy}, which has the highest simulated out-of-time net profit at the default 10% targeting cap. "
-                    f"It targets {winner.targets} customers and yields ${winner.test_profit_usd:,.2f} in simulated net profit after ${winner.offer_spend_usd:,.2f} in offers. "
-                    "The biggest risk is that the assumed 25% save rate and last-90-day-spend proxy may not reflect actual incremental retention or future spending; validate with a randomized campaign.")
+    recommendation=recommend(result)
     (out/"recommendation.txt").write_text(recommendation+"\n")
     print(result.to_string(index=False),flush=True)
     print(recommendation,flush=True)

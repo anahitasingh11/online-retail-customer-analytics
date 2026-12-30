@@ -1,2 +1,3 @@
-Python: Python 3.12.16
+Python 3.12.16
 No broken requirements found.
+Isolated venv: True

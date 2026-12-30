@@ -1,20 +1,35 @@
-MATCH app/data/test_customers.csv 6116a3ee08b30a78c78ad5f91332d5113804623d5ec568c14d2e355184fb5204
-MATCH reports/antbox/backtest_metrics.csv 43d1894d4c0a100c90bc983758c51d9e5b7fe7d17731bea93cd89d7c6ec0f55a
-MATCH reports/antbox/backtest_windows.csv 992fe1910b309653e5292e9ac49b1d65dbf4db9d19f628073bfaec46fa9dfedf
-MATCH reports/antbox/customer_table.csv 70c704d0555d08b215e4eb078e8ec9ce39308452a3cfb591dd6acb96224d15b3
-MATCH reports/antbox/late_cancellation_diagnostic.csv 1283dff154660dbeb67d0dfdb7a6db2aed6b26ef6f88c1f0748b8c1b3126b0bd
-MATCH reports/antbox/leakage_checks.csv 13aee61f67b7b51cda077d9f820e358ce3fb588c152c2e2469413c174c620238
-MATCH reports/antbox/policy_comparison.csv ad82850533042a71b6c6c1afc8ef6299f38f568729280563062b4409088966db
-MATCH reports/antbox/policy_decisions.csv 4832c7c0841ea7f020f5a2e807a8fc4c379a61473f6eef77fea9f062238efc5e
-MATCH reports/antbox/predictions_2010-12-10.csv b892f16e349e74eb0aae293351a077752358a3204538e018474ce6422b9137f4
-MATCH reports/antbox/predictions_2011-03-10.csv 6229e3c6c10f184f7da5b9da06cdff9328a2cb8fbe506b702ab1b3faf40367f0
-MATCH reports/antbox/predictions_2011-06-10.csv 0ca85655337d03df6906bf1a4951e6fb426a07daa8c7adb44db86611d444ef3f
-MATCH reports/antbox/predictions_2011-09-10.csv 20fbdeeef5b762479db84ceb973ebf541b6d49c1d46b53db43ecd9a5e066277e
-MATCH reports/antbox/quality_identity_bridge.csv befc4fe3558b300a14a33d69974b58b3e81d28d6c36764d2eb84ef91401a9bd2
-MATCH reports/antbox/quality_monthly.csv 413581ccb668e803cb55a1b9cb4dbf9ea82d2edbdbf62864efda936b6fd6d98e
-MATCH reports/antbox/quality_summary.json 89f6ebb213d8235e1be4bc469bff9466470f3108fc33ff9753c0b23ab86665d1
-MATCH reports/antbox/quality_waterfall.csv 34837683414f59c105478e77df55b6379fcfc626f40c2caa97d0595182c97cd5
-MATCH reports/antbox/recommendation.txt 2a5dae670b64c7fc4e89b97e2203a9b49fb587597542391b44a05462f7f3391e
-MATCH reports/antbox/reliability.png e05bd45ca529f6b01059cce76004d9e1e91054d8f25a76966dd29df974276e41
-MATCH reports/antbox/reliability_bins.csv 0264ef11f4348fde8e19b65d8b65ad3be0ded111589cb117a8bfe2b48ef8f713
-MATCH reports/antbox/test_segments.csv 7abb3a7431405b02ab0ad65106dfd50780224415ac183cbbe804cbe8c142d4c8
+Public baseline: main 4e72a99b07d1b0dad1cf2420511f5c73d4e0197e; all 118 blobs reconstructed and verified.
+Independent first upgraded rebuild and clean Python 3.12 isolated rebuild: compare output bytes and public baseline.
+file | upgraded sha256 | second rebuild | published baseline
+reports/antbox/backtest_metrics.csv | 43d1894d4c0a100c90bc983758c51d9e5b7fe7d17731bea93cd89d7c6ec0f55a | IDENTICAL | IDENTICAL
+reports/antbox/backtest_windows.csv | 992fe1910b309653e5292e9ac49b1d65dbf4db9d19f628073bfaec46fa9dfedf | IDENTICAL | IDENTICAL
+reports/antbox/customer_table.csv | 70c704d0555d08b215e4eb078e8ec9ce39308452a3cfb591dd6acb96224d15b3 | IDENTICAL | IDENTICAL
+reports/antbox/drift_statistics.csv | 3d958f6535397f758efb396cd615097fbae8920a62ac21f1276175ce175f7628 | IDENTICAL | NEW
+reports/antbox/late_cancellation_diagnostic.csv | 1283dff154660dbeb67d0dfdb7a6db2aed6b26ef6f88c1f0748b8c1b3126b0bd | IDENTICAL | IDENTICAL
+reports/antbox/leakage_checks.csv | 13aee61f67b7b51cda077d9f820e358ce3fb588c152c2e2469413c174c620238 | IDENTICAL | IDENTICAL
+reports/antbox/policy_bootstrap.csv | 33cb6553829174941ceaf71d35f8133e314d902095d13c2e7596f89bfdc526dc | IDENTICAL | NEW
+reports/antbox/policy_break_even.png | 48598fbc366a7f307a46377997ef0a39ca1801f8de1dfbe87533caf45e7bbb7e | IDENTICAL | NEW
+reports/antbox/policy_comparison.csv | ad82850533042a71b6c6c1afc8ef6299f38f568729280563062b4409088966db | IDENTICAL | IDENTICAL
+reports/antbox/policy_decisions.csv | 4832c7c0841ea7f020f5a2e807a8fc4c379a61473f6eef77fea9f062238efc5e | IDENTICAL | IDENTICAL
+reports/antbox/policy_sensitivity.csv | 5e623836c29ce1a405220eaa63a2980855aea2dc2260e1e8b054dbfe6793de26 | IDENTICAL | NEW
+reports/antbox/predictions_2010-12-10.csv | b892f16e349e74eb0aae293351a077752358a3204538e018474ce6422b9137f4 | IDENTICAL | IDENTICAL
+reports/antbox/predictions_2011-03-10.csv | 6229e3c6c10f184f7da5b9da06cdff9328a2cb8fbe506b702ab1b3faf40367f0 | IDENTICAL | IDENTICAL
+reports/antbox/predictions_2011-06-10.csv | 0ca85655337d03df6906bf1a4951e6fb426a07daa8c7adb44db86611d444ef3f | IDENTICAL | IDENTICAL
+reports/antbox/predictions_2011-09-10.csv | 20fbdeeef5b762479db84ceb973ebf541b6d49c1d46b53db43ecd9a5e066277e | IDENTICAL | IDENTICAL
+reports/antbox/quality_flags.csv | 08e57ff381d1c00f4652252bcdf764f798cbb9f1d06a635ccf7b6c5718d20d92 | IDENTICAL | NEW
+reports/antbox/quality_identity_bridge.csv | befc4fe3558b300a14a33d69974b58b3e81d28d6c36764d2eb84ef91401a9bd2 | IDENTICAL | IDENTICAL
+reports/antbox/quality_monthly.csv | 413581ccb668e803cb55a1b9cb4dbf9ea82d2edbdbf62864efda936b6fd6d98e | IDENTICAL | IDENTICAL
+reports/antbox/quality_quarterly.csv | 85e5ade0c6388e5b7a96689f0c09db08a1532a59ceba13659f45abd690d9f131 | IDENTICAL | NEW
+reports/antbox/quality_summary.json | 708de36555c5d9ee5470e0051d7f11c2cb7cf6b7edf81f3fbb23e091ea83a742 | IDENTICAL | INTENTIONAL_CHANGE
+reports/antbox/quality_waterfall.csv | 34837683414f59c105478e77df55b6379fcfc626f40c2caa97d0595182c97cd5 | IDENTICAL | IDENTICAL
+reports/antbox/raw_prefix_check.log | 82ad2aca88d5aa2b736ab26f0831ba2f5607733e668b1c05399728fb8de25972 | IDENTICAL | IDENTICAL
+reports/antbox/recommendation.txt | 3c11f01fa5c3fedb52c4622a548f37bbbb5cac9a23ac77492438501d5b0389e0 | IDENTICAL | INTENTIONAL_CHANGE
+reports/antbox/reliability.png | e05bd45ca529f6b01059cce76004d9e1e91054d8f25a76966dd29df974276e41 | IDENTICAL | IDENTICAL
+reports/antbox/reliability_bins.csv | 0264ef11f4348fde8e19b65d8b65ad3be0ded111589cb117a8bfe2b48ef8f713 | IDENTICAL | IDENTICAL
+reports/antbox/test_segments.csv | 7e933b08bd6e533dfb735676d4bafee21eb8bcaf06caad6f27d7b49c090db62e | IDENTICAL | INTENTIONAL_CHANGE
+app/data/test_customers.csv | 76e6335a934392e9ba2106533a119c76f4de074b351c8cc4ce28bd86586e8ac3 | IDENTICAL | INTENTIONAL_CHANGE
+test_segments.csv: all original fields unchanged
+quality_summary.json: all original fields unchanged
+app/data/test_customers.csv: all original fields unchanged; added orders_365
+recommendation.txt: wording changed to use expected decision and report simulated result separately; no calculation change
+PASS: 26 report outputs plus app CSV match across upgraded runs.

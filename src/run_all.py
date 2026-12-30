@@ -6,6 +6,7 @@ from src.quality_report import classify_workbook,reconcile,write_quality,verify_
 from src.features import build_customer_table
 from src.backtest import run_backtest,CUTOFFS
 from src.policy import write_policy
+from src.stretch import write_stretch
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -24,4 +25,5 @@ def main():
     print("Customer table",len(t),"unique:",t.CustomerID.is_unique,flush=True)
     final=run_backtest(ledger,out,args.app_data)
     write_policy(final,out)
+    write_stretch(out)
 if __name__=="__main__": main()

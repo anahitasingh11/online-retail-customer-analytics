@@ -49,12 +49,48 @@ def write_quality(data, ledger, waterfall, breakdown, raw_path, out):
              .groupby(["month","kind"]).line_value.sum().unstack(fill_value=0))
     monthly["net_gbp"]=monthly.sum(axis=1)
     monthly.to_csv(out/"quality_monthly.csv",float_format="%.6f")
+    # Diagnostics can overlap; only the waterfall is an additive removal bridge.
+    flags = []
+    c_prefix = data.Invoice.str.upper().str.startswith("C")
+    for name, mask in [
+        ("missing_customer_id", data.CustomerID.isna()),
+        ("C_prefixed_invoice", c_prefix),
+        ("negative_quantity", data.Quantity.lt(0)),
+        ("accounting_adjustment", data.txn_type.eq("accounting_adjustment")),
+        ("stock_adjustment", data.txn_type.eq("stock_adjustment")),
+        ("positive_quantity_C_note", data.txn_type.eq("credit_note_positive_qty")),
+        ("zero_price", data.Price.eq(0)),
+        ("sheet_overlap_copy", data.is_overlap_copy),
+        ("ambiguous_identical_line", data.is_repeat_line),
+    ]:
+        for scope, selected in [("raw", mask), ("deduplicated_export", mask & ~data.is_overlap_copy)]:
+            sub = data.loc[selected]
+            flags.append(dict(scope=scope, flag=name, rows=len(sub),
+                              distinct_invoices=sub.Invoice.nunique(),
+                              signed_gbp=sub.line_value.sum()))
+    # Kept credit rows (not a removal reason).
+    flags.append(dict(scope="ledger", flag="merchandise_credit", rows=len(credits),
+                      distinct_invoices=credits.Invoice.nunique(), signed_gbp=credits.line_value.sum()))
+    pd.DataFrame(flags).to_csv(out/"quality_flags.csv",index=False,float_format="%.6f")
+    # All calendar quarters, with partial boundary quarters marked explicitly.
+    q = monthly.copy()
+    q["quarter"] = pd.PeriodIndex(q.index, freq="M").asfreq("Q")
+    quarters = q.groupby("quarter")[["sale","credit","net_gbp"]].sum()
+    quarters["months_observed"] = q.groupby("quarter").size()
+    quarters["complete_quarter"] = (quarters.months_observed.eq(3) &
+                                    ~quarters.index.isin([data.InvoiceDate.min().to_period("Q"),
+                                                         data.InvoiceDate.max().to_period("Q")]))
+    quarters.to_csv(out/"quality_quarterly.csv",float_format="%.6f")
     metadata={
         "workbook_sha256":sha256(raw_path), "rows_raw":int(len(data)),
         "raw_signed_gbp":float(data.line_value.sum()),"rows_ledger":int(len(ledger)),
         "net_merchandise_gbp":float(ledger.line_value.sum()),"gross_merchandise_gbp":float(sales.line_value.sum()),
         "credits_gbp":float(credits.line_value.sum()),"missing_id_raw":int(data.CustomerID.isna().sum()),
         "unknown_id_ledger_rows":int(ledger.CustomerID.isna().sum()),
+        "unknown_id_signed_gbp":float(ledger.loc[ledger.CustomerID.isna(),"line_value"].sum()),
+        "c_prefixed_invoices_raw":int(data.loc[c_prefix,"Invoice"].nunique()),
+        "negative_quantity_rows_raw":int(data.Quantity.lt(0).sum()),
+        "credit_invoices_ledger":int(credits.Invoice.nunique()),
         "overlap_rows":int(data.is_overlap_copy.sum()),"repeat_rows_flagged":int(data.is_repeat_line.sum()),
         "retained_repeat_rows":int(len(repeats)), "retained_repeat_signed_gbp":float(repeats.line_value.sum()),
         "absolute_quantity_70000_rows":int(len(extremes)), "extreme_signed_gbp":float(extremes.line_value.sum()),

@@ -1,0 +1,7 @@
+Existing public app inspected 30 Dec 2026, without login:
+- 4,299 eligible, default 429 targets and $11,196 rounded simulated profit; three policy rows correct.
+- Prior published version tested with zero budget and customer lookup; this turn re-opened and verified default results and controls.
+- Local upgraded Streamlit smoke: HTTP root 200; /_stcore/health 200 ok (server started in same process environment).
+- Streamlit AppTest: no exceptions; all 4 sliders, min/max scenario, zero budget, zero margin, zero save, reset; 2 generated Vega-Lite charts; 4,299 in customer selector; default KPI C and readable full caption; no-campaign at zero budget.
+- Checked customer records at first, near-last and last selector indices; values rendered, zero-spend example skipped. The app uses only precomputed CSV files and no downloaded workbook.
+- Actual local browser screenshot/viewport check NOT COMPLETED: Chromium wrapper is present but its executable is absent in this environment; official Playwright browser download was denied. No claim of pixel-level overflow verification or final live deployment. Inspect the upgrade in a logged-out browser after authorized release.

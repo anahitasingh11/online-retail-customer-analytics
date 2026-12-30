@@ -7,7 +7,6 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score,roc_auc_score,brier_score_loss
-from sklearn.calibration import calibration_curve
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -46,6 +45,25 @@ def score(y,p):
                 roc_auc=float(roc_auc_score(y,p)) if len(np.unique(y))==2 else np.nan,
                 brier=float(brier_score_loss(y,p)))
 
+def fit_fold(train, test, cutoff):
+    """Fit only mature historical rows; test labels are never read by fitting."""
+    cutoff=pd.Timestamp(cutoff)
+    assert len(train) and len(test)
+    assert pd.to_datetime(test.cutoff).eq(cutoff).all()
+    assert (pd.to_datetime(train.cutoff)+pd.Timedelta(days=90)<=cutoff).all()
+    threshold=float(train.net_gbp_365.quantile(.95))
+    model=make_pipeline(StandardScaler(),LogisticRegression(C=1.0,solver="lbfgs",max_iter=2000,random_state=42))
+    model.fit(design(train,threshold),train.churn)
+    return model,threshold
+
+def reliability_bins(y,p,n_bins=10):
+    """Uniform [left,right) bins, last closed at 1; same rows drive chart and CSV."""
+    p=np.asarray(p,dtype=float); y=np.asarray(y)
+    idx=np.minimum((p*n_bins).astype(int),n_bins-1)
+    return pd.DataFrame([dict(bin=k,n=int(mask.sum()),mean_predicted=float(p[mask].mean()),
+                              observed=float(y[mask].mean()))
+                         for k in range(n_bins) if (mask:=idx==k).any()])
+
 def run_backtest(ledger,out,app_data):
     out=Path(out); app_data=Path(app_data); out.mkdir(parents=True,exist_ok=True); app_data.mkdir(parents=True,exist_ok=True)
     cutoffs=validate_windows(CUTOFFS)
@@ -77,10 +95,7 @@ def run_backtest(ledger,out,app_data):
                   q4_horizon_fraction=float(s.q4_horizon_fraction.iloc[0]))
         if i>0:
             train=pd.concat(snapshots,ignore_index=True)
-            assert all(pd.to_datetime(train.cutoff)+pd.Timedelta(days=90)<=cutoff)
-            threshold=float(train.net_gbp_365.quantile(.95))
-            m=make_pipeline(StandardScaler(),LogisticRegression(C=1.0,solver="lbfgs",max_iter=2000,random_state=42))
-            m.fit(design(train,threshold),train.churn)
+            m,threshold=fit_fold(train,s,cutoff)
             s["p_churn"]=m.predict_proba(design(s,threshold))[:,1]
             s["p_baseline"]=baseline(train,s)
             s["wholesale"]=s.net_gbp_365.ge(threshold)
@@ -103,12 +118,9 @@ def run_backtest(ledger,out,app_data):
     calibration=[]
     for name,col in [("Recency baseline","p_baseline"),("Logistic regression","p_churn")]:
         p=final[col].to_numpy()
-        observed,predicted=calibration_curve(final.churn,p,n_bins=10,strategy="uniform")
-        ax.plot(predicted,observed,marker="o",label=name)
-        for k in range(10):
-            mask=np.minimum((p*10).astype(int),9)==k
-            if mask.any():
-                calibration.append(dict(method=name,bin=k,n=int(mask.sum()),mean_predicted=float(p[mask].mean()),observed=float(final.churn[mask].mean())))
+        bins=reliability_bins(final.churn,p)
+        ax.plot(bins.mean_predicted,bins.observed,marker="o",label=name)
+        calibration.extend(bins.assign(method=name)[["method","bin","n","mean_predicted","observed"]].to_dict("records"))
     pd.DataFrame(calibration).to_csv(out/"reliability_bins.csv",index=False)
     ax.set(xlabel="Mean predicted churn probability",ylabel="Observed churn rate",title="Out-of-time reliability | 10 Sep 2011",xlim=(0,1),ylim=(0,1))
     ax.legend(); ax.grid(alpha=.2); fig.tight_layout(); fig.savefig(out/"reliability.png",dpi=150); plt.close(fig)
@@ -118,10 +130,10 @@ def run_backtest(ledger,out,app_data):
         sub=final.loc[mask]
         if len(sub):
             for name,col in [("recency_baseline","p_baseline"),("logistic_regression","p_churn")]:
-                slices.append(dict(group=group,method=name,n=len(sub),churn_rate=sub.churn.mean(),**score(sub.churn,sub[col])))
+                slices.append(dict(group=group,method=name,n=len(sub),churners=int(sub.churn.sum()),non_churners=int((1-sub.churn).sum()),churn_rate=sub.churn.mean(),mean_predicted=float(sub[col].mean()),**score(sub.churn,sub[col])))
     pd.DataFrame(slices).to_csv(out/"test_segments.csv",index=False)
     # Minimal precomputed app table. No raw transactions are deployed.
-    cols=["CustomerID","recency_days","expected_spend_gbp","p_churn","p_baseline","churn","single_order","wholesale","country"]
+    cols=["CustomerID","recency_days","orders_365","expected_spend_gbp","p_churn","p_baseline","churn","single_order","wholesale","country"]
     final[cols].sort_values("CustomerID").to_csv(app_data/"test_customers.csv",index=False,float_format="%.12g")
     print(pd.DataFrame(summaries).to_string(index=False),flush=True)
     print(metrics_df.to_string(index=False),flush=True)
