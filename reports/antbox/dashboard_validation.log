@@ -17,3 +17,4 @@ Post-approval LIVE deployment validation (30 Dec 2026):
 UI redesign (31 Dec 2026):
 - Added original Retention Lab violet dashboard theme, pastel KPI cards, sidebar section shortcuts, grouped profit bars and live policy-C allocation donut. No changes to data, model, or shared policy calculations.
 - All 39 automated tests passed, including three interactive app regression tests; 3 charts, 4 assumption sliders, shared cap, zero-budget behavior, reset, all-customer lookup and cloud hot-reload protection.
+- The public violet UI rendered at 1363 × 936. Sidebar navigation scrolled to policy comparison. Live zero-budget changed KPI winner to None, profit and offer cap to $0, all three policies to zero targets, and donut to 0 targeted / 4,299 not targeted. Reset restored C, $11,196, $6,435, 429 targets and audited recommendation. Desktop refinement follows this inspection; mobile not independently verified.

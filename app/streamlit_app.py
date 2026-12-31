@@ -103,7 +103,7 @@ PERIWINKLE="#B9A7F1"
 INK="#48435F"
 GRID="#EDEAF5"
 def style_chart(chart):
-    return (chart.configure_view(stroke=None)
+    return (chart.configure(background="#FFFFFF").configure_view(stroke=None)
             .configure_axis(labelColor=INK,titleColor=INK,gridColor=GRID,
                             domain=False,tickColor=GRID,labelFontSize=11,titleFontSize=11)
             .configure_legend(labelColor=INK,labelFontSize=11)
