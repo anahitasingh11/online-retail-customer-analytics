@@ -13,3 +13,7 @@ Post-approval LIVE deployment validation (30 Dec 2026):
 - Zero-budget live test: zero selected, all three profits $0, winner None, no-campaign recommendation. Reset to defaults restored budget 10%, exact table and Policy C recommendation.
 - Customer selector showed 4,299 options. Switching 12347 to 12348 updated churn 17.5% to 36.7%, spend $928.25 to $0, EV -$2.78 to -$15, recency 38.6 to 157.6, and frequency 6 to 4. Reliability chart and methods section rendered.
 - Inspected desktop layout at 1363 x 936; no visible truncation in policy table or winner label. Verified screenshots saved in screenshots/live_dashboard.jpg and screenshots/live_customer_lookup.jpg. Narrow/mobile viewport not tested.
+
+UI redesign (31 Dec 2026):
+- Added original Retention Lab violet dashboard theme, pastel KPI cards, sidebar section shortcuts, grouped profit bars and live policy-C allocation donut. No changes to data, model, or shared policy calculations.
+- All 39 automated tests passed, including three interactive app regression tests; 3 charts, 4 assumption sliders, shared cap, zero-budget behavior, reset, all-customer lookup and cloud hot-reload protection.

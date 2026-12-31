@@ -12,13 +12,16 @@ def test_dashboard_smoke_and_controls():
     assert len(at.slider)==4
     assert len(at.selectbox)==1
     assert len(at.dataframe)==1
-    assert len(at.get("vega_lite_chart"))==2
+    assert len(at.get("vega_lite_chart"))==3
+    assert at.metric[3].label=="Offer budget cap"
+    assert at.metric[3].value=="$6,435"
     assert len(at.selectbox[0].options)==4299
     # Default should match the fixed-budget report.
     assert "$11,196" in at.metric[2].value
     at.slider[0].set_value(0).run()
     assert not at.exception
     assert "$0" in at.metric[2].value
+    assert at.metric[3].value=="$0"
     assert at.dataframe[0].value["Targets"].sum()==0
     at.slider[0].set_value(10).run()
     at.slider[1].set_value(20.0).run()

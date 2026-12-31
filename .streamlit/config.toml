@@ -1,4 +1,16 @@
 [browser]
 gatherUsageStats = false
+
 [theme]
-primaryColor = "#126D69"
+base = "light"
+primaryColor = "#7957D5"
+backgroundColor = "#F5F3FB"
+secondaryBackgroundColor = "#EFEBFA"
+textColor = "#24223C"
+font = "sans-serif"
+
+[theme.sidebar]
+primaryColor = "#AD97F4"
+backgroundColor = "#211C41"
+secondaryBackgroundColor = "#393065"
+textColor = "#F1EDFF"
