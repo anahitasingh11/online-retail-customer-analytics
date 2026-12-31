@@ -115,7 +115,9 @@ python -m pytest -q
 streamlit run app/streamlit_app.py
 ```
 
-The application needs only committed `app/data/test_customers.csv` and `reports/antbox/reliability_bins.csv` plus pinned runtime dependencies; no workbook, SQL server or model training at startup. It supports all four assumptions, reset, policy comparison, dynamic recommendation, every final-test customer, reliability chart and methods. The Retention Lab dashboard uses a dark violet sidebar, pastel KPI cards, grouped policy-profit bars, a scenario-dependent target allocation donut, and rounded analysis panels. Its existing audited calculations and customer lookup are unchanged. Desktop and control validation from the previous release is recorded in the deployment log; the new layout has passed all 39 automated tests. Narrow-viewport rendering has not been separately verified.
+The application needs only committed `app/data/test_customers.csv` and `reports/antbox/reliability_bins.csv` plus pinned runtime dependencies; no workbook, SQL server or model training at startup. It supports all four assumptions, reset, policy comparison, dynamic recommendation, every final-test customer, reliability chart and methods. The Retention Lab dashboard uses a dark violet sidebar, pastel KPI cards, grouped policy-profit bars, a scenario-dependent target allocation donut, and rounded analysis panels. Its existing audited calculations and customer lookup are unchanged. The new design passed all 39 automated tests and was visually verified on the public Streamlit deployment (1363 × 936); sidebar navigation, zero budget and reset were also tested live. Narrow-viewport rendering has not been separately verified.
+
+![Retention Lab dashboard — live, December 31, 2026](reports/antbox/screenshots/retention_lab_dashboard.jpg)
 
 [Previous dashboard release screenshot](reports/antbox/screenshots/live_dashboard.jpg)
 
